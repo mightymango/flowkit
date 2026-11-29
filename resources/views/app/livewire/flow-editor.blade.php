@@ -86,7 +86,7 @@
                         <x-flowkit::select
                             id="flowkit-move-to"
                             aria-labelledby="flowkit-move-to-label"
-                            x-on:change="if ($event.target.value) { $wire.moveTo(@js($selected), $event.target.value); $event.target.value = '' }"
+                            x-on:change="if ($event.target.value) { $wire.moveTo({{ \Illuminate\Support\Js::from($selected) }}, $event.target.value); $event.target.value = '' }"
                             aria-describedby="flowkit-move-to-help"
                             :placeholder="__('flowkit::editor.choose')"
                             :options="$destinations"
