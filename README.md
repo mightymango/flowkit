@@ -278,7 +278,7 @@ The events carry IDs and status only, never the payload, input or output, becaus
 
 `flowkit:publish` takes component names, `--all`, `--force`, or none for an interactive picker. Each published file starts with the package version it came from.
 
-Every dropdown in the editor and the flow list goes through `flowkit::select`, so publishing that one component swaps them all for your own, such as a Flux listbox. It takes `options` (value => label) and an optional `placeholder` (an empty first option). Put `class` on your wrapper and the other attributes (`id`, `wire:model`, `x-model`, `x-on:change`) on the control. Each select is named by `aria-labelledby` (or `aria-label`), and some have `aria-describedby`: put those on the element that takes focus. Your control must also fire `change` with the new value in `$event.target.value`, because the editor's Move to list reads it from there.
+Every dropdown in the editor and the flow list goes through `flowkit::select`, so publishing that one component swaps them all for your own, such as a Flux listbox. It takes `options` (value => label) and an optional `placeholder` (an empty first option). Put `class` on your wrapper and the other attributes (`id`, `wire:key`, `wire:model`, `x-model`, `x-on:change`) on the control. Each select is named by `aria-labelledby` (or `aria-label`), and some have `aria-describedby`: put those on the element that takes focus. Your control must also fire `change` with the new value in `$event.target.value`, because the editor's Move to list reads it from there.
 
 ## Testing
 

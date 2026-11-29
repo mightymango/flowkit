@@ -85,6 +85,7 @@
                         <label for="flowkit-move-to" id="flowkit-move-to-label" class="block text-sm font-medium">{{ __('flowkit::editor.move_to') }}</label>
                         <x-flowkit::select
                             id="flowkit-move-to"
+                            wire:key="flowkit-move-to-{{ crc32(json_encode($steps)) }}"
                             aria-labelledby="flowkit-move-to-label"
                             x-on:change="if ($event.target.value) { $wire.moveTo({{ \Illuminate\Support\Js::from($selected) }}, $event.target.value); $event.target.value = '' }"
                             aria-describedby="flowkit-move-to-help"
