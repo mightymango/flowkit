@@ -74,9 +74,9 @@ it('moves a step with the keyboard alternative, to the end of a list', function 
         ->call('select', 'a')
         ->assertSeeHtml('id="flowkit-move-to"')
         ->assertSeeHtml('<option value="b:yes">If / otherwise (b) → Yes</option>')
-        ->assertDontSeeHtml('@js(')
-        ->assertSeeHtml('wire:key="flowkit-move-to-')
-        ->call('moveTo', 'a', 'b:yes');
+        ->assertSeeHtml('wire:model.live="moveTarget"')
+        ->set('moveTarget', 'b:yes')
+        ->assertSet('moveTarget', '');
 
     expect(shape($editor->get('steps')))->toBe([['b' => ['yes' => ['c', 'a'], 'otherwise' => []]], 'd']);
 });
