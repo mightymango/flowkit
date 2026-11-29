@@ -1,6 +1,6 @@
 <div
     x-data
-    x-on:beforeunload.window="if ($wire.dirty) { $event.preventDefault(); $event.returnValue = '' }"
+    x-on:beforeunload.window="if ($wire.$get('dirty')) { $event.preventDefault(); $event.returnValue = '' }"
     x-on:flowkit-focus-settings.window="$nextTick(() => { let panel = document.querySelector('[data-flowkit-settings]'); if (panel) { (panel.querySelector('input, select, textarea, [role=combobox], button[aria-haspopup]') ?? panel.querySelector('h2'))?.focus() } })"
 >
     <x-flowkit::editor.layout>
