@@ -51,6 +51,9 @@ class FlowEditor extends Component
 
     public ?string $selected = null;
 
+    /** The list chosen under Move to. Cleared once the selected step has moved there. */
+    public string $moveTarget = '';
+
     public array $errorsList = [];
 
     /** Whether the test panel is open. */
@@ -160,6 +163,15 @@ class FlowEditor extends Component
      * end by default). The keyboard alternative to dragging. A step can't
      * move into one of its own branches.
      */
+    public function updatedMoveTarget(string $list): void
+    {
+        if ($this->selected !== null) {
+            $this->moveTo($this->selected, $list);
+        }
+
+        $this->moveTarget = '';
+    }
+
     public function moveTo(string $id, string $list, ?int $position = null): void
     {
         $node = $this->findStep($id);

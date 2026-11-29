@@ -278,6 +278,10 @@ The events carry IDs and status only, never the payload, input or output, becaus
 
 `flowkit:publish` takes component names, `--all`, `--force`, or none for an interactive picker. Each published file starts with the package version it came from.
 
+The editor has a border and rounded corners. Set `editor.framed` to `false` in `config/flowkit.php` when your layout gives it its own space, and it fills its container instead.
+
+Every dropdown in the editor and the flow list goes through `flowkit::select`, so publishing that one component swaps them all for your own, such as a Flux listbox. It takes `options` (value => label) and an optional `placeholder` (an empty first option). Pass its other attributes (`class`, `id`, `wire:model`, `x-model`, `x-on:change`) through to your control. Each select is named by `aria-labelledby` (or `aria-label`), and some have `aria-describedby`: put those on the element that takes focus.
+
 ## Testing
 
 ### Testing your flows

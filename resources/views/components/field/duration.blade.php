@@ -5,7 +5,13 @@
 --}}
 @props(['field'])
 
-@php($id = 'flowkit-field-'.$field['name'])
+@php
+    $id = 'flowkit-field-'.$field['name'];
+
+    $units = collect(['minutes', 'hours', 'days', 'weeks', 'other'])
+        ->mapWithKeys(fn (string $unit) => [$unit => __("flowkit::editor.duration_units.{$unit}")])
+        ->all();
+@endphp
 
 <x-flowkit::field.wrapper :field="$field" {{ $attributes }}>
     <div
@@ -49,17 +55,13 @@
             class="w-24 rounded-md border border-[var(--flowkit-border)] bg-[var(--flowkit-surface)] px-3 py-2 text-sm text-[var(--flowkit-text)] focus:border-[var(--flowkit-accent)] focus:outline-none"
         />
 
-        <select
+        <x-flowkit::select
             id="{{ $id }}-unit"
             x-model="unit"
             x-on:change="sync()"
             aria-label="{{ __('flowkit::editor.duration_unit') }}"
-            class="rounded-md border border-[var(--flowkit-border)] bg-[var(--flowkit-surface)] px-3 py-2 text-sm text-[var(--flowkit-text)] focus:border-[var(--flowkit-accent)] focus:outline-none"
-        >
-            @foreach (['minutes', 'hours', 'days', 'weeks', 'other'] as $unit)
-                <option value="{{ $unit }}">{{ __("flowkit::editor.duration_units.{$unit}") }}</option>
-            @endforeach
-        </select>
+            :options="$units"
+        />
 
         <input
             type="text"

@@ -53,7 +53,7 @@ it('marks unsaved changes until the draft is saved', function () {
         ->assertSet('dirty', false)
         ->assertDontSee('Unsaved changes');
 
-    $editor->assertSeeHtml('x-on:beforeunload.window="if ($wire.dirty)');
+    $editor->assertSeeHtml('x-on:beforeunload.window="if ($wire.$get(\'dirty\'))');
 });
 
 it('does not let the browser change the tree directly', function () {
