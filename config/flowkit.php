@@ -63,11 +63,15 @@ return [
     | can't add in the editor, e.g. 'core.notify' while any address could
     | receive run data. Both still run as normal.
     |
+    | 'framed' draws the editor with a border and rounded corners. Set it to
+    | false when your layout gives the editor its own space to fill.
+    |
     */
 
     'editor' => [
         'hidden_flows' => [],
         'hidden_bricks' => [],
+        'framed' => true,
     ],
 
     /*

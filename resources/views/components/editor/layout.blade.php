@@ -1,7 +1,11 @@
 {{-- The editor's frame: header across the top, canvas left, settings panel right. --}}
-@props([])
+@props(['framed' => config('flowkit.editor.framed', true)])
 
-<div {{ $attributes->class('flex min-h-[70vh] flex-col overflow-hidden rounded-[var(--flowkit-radius)] border border-[var(--flowkit-border)] bg-[var(--flowkit-canvas)] text-[var(--flowkit-text)]') }}>
+<div {{ $attributes->class([
+    'flex min-h-[70vh] flex-col bg-[var(--flowkit-canvas)] text-[var(--flowkit-text)]',
+    'overflow-hidden rounded-[var(--flowkit-radius)] border border-[var(--flowkit-border)]' => $framed,
+    'h-full' => ! $framed,
+]) }}>
     {{ $header ?? '' }}
 
     <div class="flex flex-1">
