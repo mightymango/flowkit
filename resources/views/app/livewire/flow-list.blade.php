@@ -23,14 +23,19 @@
             placeholder="{{ __('flowkit::editor.list.search') }}"
             class="min-w-48 flex-1 rounded-md border border-[var(--flowkit-border)] bg-[var(--flowkit-surface)] px-3 py-2 text-sm"
         />
-        <label for="flowkit-filter-status" class="sr-only">{{ __('flowkit::editor.list.status') }}</label>
-        <select id="flowkit-filter-status" wire:model.live="status" class="rounded-md border border-[var(--flowkit-border)] bg-[var(--flowkit-surface)] px-3 py-2 text-sm">
-            <option value="">{{ __('flowkit::editor.list.all') }}</option>
-            <option value="draft">{{ __('flowkit::status.draft') }}</option>
-            <option value="live">{{ __('flowkit::status.live') }}</option>
-            <option value="paused">{{ __('flowkit::editor.list.paused') }}</option>
-            <option value="archived">{{ __('flowkit::status.archived') }}</option>
-        </select>
+        <label for="flowkit-filter-status" id="flowkit-filter-status-label" class="sr-only">{{ __('flowkit::editor.list.status') }}</label>
+        <x-flowkit::select
+            id="flowkit-filter-status"
+            aria-labelledby="flowkit-filter-status-label"
+            wire:model.live="status"
+            :placeholder="__('flowkit::editor.list.all')"
+            :options="[
+                'draft' => __('flowkit::status.draft'),
+                'live' => __('flowkit::status.live'),
+                'paused' => __('flowkit::editor.list.paused'),
+                'archived' => __('flowkit::status.archived'),
+            ]"
+        />
     </div>
 
     @if ($flows->isEmpty())

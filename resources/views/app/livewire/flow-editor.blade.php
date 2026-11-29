@@ -1,7 +1,7 @@
 <div
     x-data
     x-on:beforeunload.window="if ($wire.dirty) { $event.preventDefault(); $event.returnValue = '' }"
-    x-on:flowkit-focus-settings.window="$nextTick(() => { let panel = document.querySelector('[data-flowkit-settings]'); if (panel) { (panel.querySelector('input, select, textarea') ?? panel.querySelector('h2'))?.focus() } })"
+    x-on:flowkit-focus-settings.window="$nextTick(() => { let panel = document.querySelector('[data-flowkit-settings]'); if (panel) { (panel.querySelector('input, select, textarea, [role=combobox], button[aria-haspopup]') ?? panel.querySelector('h2'))?.focus() } })"
 >
     <x-flowkit::editor.layout>
         <x-slot:header>
@@ -82,18 +82,15 @@
 
                 @if ($destinations)
                     <div class="mt-6 space-y-1 border-t border-[var(--flowkit-border)] pt-4">
-                        <label for="flowkit-move-to" class="block text-sm font-medium">{{ __('flowkit::editor.move_to') }}</label>
-                        <select
+                        <label for="flowkit-move-to" id="flowkit-move-to-label" class="block text-sm font-medium">{{ __('flowkit::editor.move_to') }}</label>
+                        <x-flowkit::select
                             id="flowkit-move-to"
+                            aria-labelledby="flowkit-move-to-label"
                             x-on:change="if ($event.target.value) { $wire.moveTo(@js($selected), $event.target.value); $event.target.value = '' }"
                             aria-describedby="flowkit-move-to-help"
-                            class="w-full rounded-md border border-[var(--flowkit-border)] bg-[var(--flowkit-surface)] px-3 py-2 text-sm"
-                        >
-                            <option value="">{{ __('flowkit::editor.choose') }}</option>
-                            @foreach ($destinations as $list => $label)
-                                <option value="{{ $list }}">{{ $label }}</option>
-                            @endforeach
-                        </select>
+                            :placeholder="__('flowkit::editor.choose')"
+                            :options="$destinations"
+                        />
                         <p id="flowkit-move-to-help" class="text-xs text-[var(--flowkit-muted)]">{{ __('flowkit::editor.move_to_help') }}</p>
                     </div>
                 @endif

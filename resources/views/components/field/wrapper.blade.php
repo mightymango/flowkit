@@ -2,7 +2,7 @@
 @props(['field'])
 
 <div {{ $attributes->class('space-y-1') }}>
-    <label for="flowkit-field-{{ $field['name'] }}" class="block text-sm font-medium text-[var(--flowkit-text)]">
+    <label for="flowkit-field-{{ $field['name'] }}" id="flowkit-field-{{ $field['name'] }}-label" class="block text-sm font-medium text-[var(--flowkit-text)]">
         {{ $field['label'] }}
         @if ($field['required'])<span class="text-[var(--flowkit-danger)]" aria-hidden="true">*</span><span class="sr-only">({{ __('flowkit::editor.required') }})</span>@endif
     </label>
